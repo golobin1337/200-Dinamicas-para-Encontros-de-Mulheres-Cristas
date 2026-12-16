@@ -11,6 +11,8 @@
   --preto:#2a1f27;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+#plano-completo{scroll-margin-top:30px;}
 body{
   font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   color:var(--preto);
