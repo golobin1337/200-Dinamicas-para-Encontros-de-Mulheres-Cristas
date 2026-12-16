@@ -99,8 +99,16 @@ img{max-width:100%;display:block;}
   text-decoration:none;
   box-shadow:0 8px 20px rgba(230,23,126,.35);
   transition:transform .1s ease;
+  animation:pulse 2s ease-in-out infinite;
 }
-.btn:hover{transform:translateY(-1px);}
+.btn:hover{transform:translateY(-1px);animation-play-state:paused;}
+@keyframes pulse{
+  0%,100%{transform:scale(1);box-shadow:0 8px 20px rgba(230,23,126,.35);}
+  50%{transform:scale(1.03);box-shadow:0 10px 26px rgba(230,23,126,.5);}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn{animation:none;}
+}
 .rating{
   margin-top:18px;
   font-size:13px;
@@ -307,7 +315,202 @@ img{max-width:100%;display:block;}
   gap:20px;
   max-width:760px;
   margin:0 auto;
+  padding:0 20px;
   align-items:start;
+}
+
+/* ===== PLANOS (nova estrutura empilhada) ===== */
+.planos-stack{
+  max-width:440px;
+  margin:0 auto;
+  padding:0 20px;
+  display:flex;
+  flex-direction:column;
+  gap:34px;
+}
+.plan2{
+  background:#fff;
+  border-radius:18px;
+  padding:26px 22px;
+  position:relative;
+  box-shadow:0 10px 30px rgba(230,23,126,.08);
+}
+.destaque2{border:2px solid var(--azul);}
+.basico2{border:1px solid var(--cinza-borda);}
+.maisescolhido2{
+  position:absolute;
+  top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--rosa-grad1),var(--rosa-grad2));
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  padding:6px 20px;
+  border-radius:20px;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.plan2-img{
+  width:100%;
+  height:auto;
+  margin:6px auto 18px;
+  display:block;
+}
+.plan2-title{
+  text-align:center;
+  font-size:22px;
+  font-weight:800;
+  line-height:1.25;
+  margin-bottom:20px;
+  color:var(--preto);
+}
+.plan2-list{list-style:none;margin-bottom:22px;}
+.plan2-list li{
+  font-size:14px;
+  padding:9px 0;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  border-bottom:1px dashed #f0dbe8;
+  color:var(--preto);
+}
+.plan2-list li::before{
+  content:"✓";
+  color:var(--verde);
+  font-weight:800;
+  flex:0 0 auto;
+}
+.plan2-list.filled li::before{
+  content:"✓";
+  background:var(--verde);
+  color:#fff;
+  width:20px;height:20px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;
+  margin-top:1px;
+}
+.plan2-list.excluded li{color:#9aa3b2;border-bottom-color:#eef0f4;}
+.plan2-list.excluded li::before{content:"✕";color:#c2c8d4;}
+
+.nao-inclui-label{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:#9aa3b2;
+  margin:6px 0 12px;
+}
+.basico-head{
+  background:#f3e3ec;
+  color:var(--azul-escuro);
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+  padding:8px;
+  border-radius:10px;
+  margin:-6px -6px 18px;
+}
+
+/* caixa de bônus dentro do completo */
+.bonus-box{
+  background:#fdeef6;
+  border:1px solid var(--cinza-borda);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:22px;
+}
+.bonus-box-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+.bb-label{font-size:13px;font-weight:800;color:var(--preto);}
+.bb-free{
+  background:var(--verde);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  padding:4px 12px;
+  border-radius:20px;
+  letter-spacing:.5px;
+}
+.bonus-box-list{list-style:none;}
+.bonus-box-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+  padding:7px 0;
+  color:var(--preto);
+}
+.bb-n{
+  flex:0 0 auto;
+  width:20px;height:20px;
+  border-radius:50%;
+  background:var(--azul);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.bb-txt{flex:1;}
+.bb-old{
+  flex:0 0 auto;
+  color:#aeb4c0;
+  font-size:12px;
+  text-decoration:line-through;
+  white-space:nowrap;
+}
+
+/* preço */
+.plan2-price{text-align:center;margin-bottom:18px;}
+.pp-old{font-size:13px;color:var(--cinza-texto);margin-bottom:2px;}
+.pp-old s{color:#aeb4c0;}
+.pp-now{
+  color:var(--azul);
+  font-weight:800;
+  line-height:1;
+  display:inline-flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+.pp-now.dark{color:var(--preto);}
+.pp-cur{font-size:18px;margin-right:2px;margin-top:6px;}
+.pp-int{font-size:44px;}
+.pp-cents{font-size:22px;margin-top:6px;}
+.pp-pay{font-size:13px;font-weight:700;color:var(--cinza-texto);margin-top:6px;}
+.pp-pay.center{text-align:center;margin-top:10px;}
+
+/* botões dos planos */
+.pbtn2{
+  display:block;
+  width:100%;
+  text-align:center;
+  border-radius:40px;
+  font-weight:700;
+  font-size:15px;
+  padding:16px;
+  cursor:pointer;
+  text-decoration:none;
+}
+.pbtn2.green2{
+  background:linear-gradient(90deg,var(--rosa-grad1),var(--rosa-grad2));
+  color:#fff;
+  box-shadow:0 8px 20px rgba(230,23,126,.35);
+}
+.pbtn2.outline2{
+  background:#fff;
+  border:2px solid var(--preto);
+  color:var(--preto);
+}
+.plan2-safe{
+  text-align:center;
+  font-size:12px;
+  color:var(--cinza-texto);
+  margin-top:14px;
 }
 .plan{
   background:#fff;
