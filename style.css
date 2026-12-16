@@ -155,8 +155,9 @@ img{max-width:100%;display:block;}
   display:flex;
   gap:14px;
   width:max-content;
-  animation:marquee 45s linear infinite;
+  animation:marquee 75s linear infinite;
 }
+.depo-marquee .marquee-track{animation-duration:60s;}
 .carousel-marquee:hover .marquee-track{animation-play-state:paused;}
 @keyframes marquee{
   from{transform:translateX(0);}
