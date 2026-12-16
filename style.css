@@ -251,6 +251,13 @@ img{max-width:100%;display:block;}
   border-radius:12px;
   box-shadow:0 8px 22px rgba(15,31,75,.1);
 }
+.depo-card .dimg{
+  width:100%;
+  height:auto;
+  border-radius:14px;
+  display:block;
+  box-shadow:0 8px 22px rgba(230,23,126,.14);
+}
 
 /* ===== BÔNUS ===== */
 .bonus{padding:52px 0;text-align:center;}
@@ -299,6 +306,7 @@ img{max-width:100%;display:block;}
   padding-bottom:18px;
 }
 .bcard .free small{display:block;color:var(--cinza-texto);font-weight:600;font-size:12px;text-transform:uppercase;}
+.risco-val{color:#e02424;text-decoration:line-through;}
 
 /* ===== PLANOS ===== */
 .planos{background:var(--azul-navy);color:var(--preto);padding:54px 0;}
