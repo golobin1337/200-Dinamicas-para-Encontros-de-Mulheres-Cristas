@@ -100,6 +100,7 @@ img{max-width:100%;display:block;}
   box-shadow:0 8px 20px rgba(230,23,126,.35);
   transition:transform .1s ease;
   animation:pulse 2s ease-in-out infinite;
+  white-space:nowrap;
 }
 .btn:hover{transform:translateY(-1px);animation-play-state:paused;}
 @keyframes pulse{
@@ -649,5 +650,5 @@ footer .flinks a{color:var(--azul);text-decoration:none;}
   .hero h1{font-size:26px;}
   .sec-title{font-size:22px;}
   .feat-grid{grid-template-columns:1fr;}
-  .btn{width:90%;}
+  .btn{width:90%;padding-left:16px;padding-right:16px;}
 }
