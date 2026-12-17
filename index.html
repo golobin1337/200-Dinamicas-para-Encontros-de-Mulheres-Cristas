@@ -5,6 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>+200 Dinâmicas para Encontros de Mulheres Cristãs</title>
 <link rel="stylesheet" href="style.css">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1167989412505751');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1167989412505751&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+ 
+<script defer src="https://lcktracking.online/t.js" data-base="https://lcktracking.online" data-offer="picolezao-grosso"></script>
+
+<script>
+(function () {
+  function withLck(cb){var n=0,t=setInterval(function(){if(window.lck&&window.lck.id){clearInterval(t);cb();}else if(++n>60)clearInterval(t);},150);}
+  function isCheckout(a){return a&&a.href&&(a.href.indexOf('pay.wiapy.com')>-1||a.href.indexOf('checkout.wiapy.com')>-1);}
+  function inject(a){try{var u=new URL(a.href);u.searchParams.set('utm_content',window.lck.id);a.href=u.toString();}catch(e){}}
+  // passada inicial: deixa os hrefs ja corretos (hover / abrir em nova aba)
+  withLck(function(){document.querySelectorAll('a[href*="wiapy.com"]').forEach(function(a){if(isCheckout(a))inject(a);});});
+  // delegacao: pega links criados depois e garante o id no clique
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if(!isCheckout(a) || !window.lck || !window.lck.id) return;
+    inject(a);
+    var v = parseFloat(a.getAttribute('data-value'));
+    var params = { currency: 'BRL' };
+    if(!isNaN(v)) params.value = v;
+    try{ window.lck.track('InitiateCheckout', params); }catch(e){}
+  }, true);
+})();
+</script>
+
 </head>
 <body>
 
